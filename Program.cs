@@ -20,10 +20,11 @@ namespace Pawnshop
 
             public PSContext(string password)
             {
+                Database.EnsureCreated();
                 pass = password;
             }
 
-            public DbSet<Product> Products { get; set; } = null!;
+            public DbSet<Product> product { get; set; } = null!;
 
             protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
             {
@@ -33,7 +34,24 @@ namespace Pawnshop
 
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Console.Write("Password: ");
+            string passwd = "";
+            ConsoleKeyInfo key;
+            while ((key = Console.ReadKey(true)).Key != ConsoleKey.Enter)
+                passwd += key.KeyChar;
+            Console.WriteLine();
+
+            using (PSContext db = new PSContext(passwd))
+            {
+                var products = db.product.ToList();
+                Console.WriteLine("List of products:");
+                foreach (Product p in products)
+                {
+                    Console.WriteLine($"{p.product_id}. {p.p_name} | "
+                                      + $"{p.p_category} | Количество: {p.p_amount} |"
+                                      + $"{p.p_measure_unit} | Статус: {p.p_status}");
+                }
+            }
         }
     }
 }
