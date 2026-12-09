@@ -28,7 +28,7 @@ namespace Pawnshop
 
             protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
             {
-                optionsBuilder.UseNpgsql($"Host=localhost;Port=5432;Database=pawnshop;Username=postgres;Password={pass}");
+                optionsBuilder.UseNpgsql($"Host=127.0.0.1;Port=5432;Database=pawnshop;Username=postgres;Password={pass}");
             }
         }
 
@@ -44,6 +44,7 @@ namespace Pawnshop
             using (PSContext db = new PSContext(passwd))
             {
                 var products = db.product.ToList();
+                Console.WriteLine($"Данные получены за {sw.ElapsedMilliseconds} мс");
                 Console.WriteLine("List of products:");
                 foreach (Product p in products)
                 {
