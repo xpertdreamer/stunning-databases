@@ -44,7 +44,6 @@ namespace Pawnshop
             using (PSContext db = new PSContext(passwd))
             {
                 var products = db.product.ToList();
-                Console.WriteLine($"Данные получены за {sw.ElapsedMilliseconds} мс");
                 Console.WriteLine("List of products:");
                 foreach (Product p in products)
                 {
